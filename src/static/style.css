@@ -109,31 +109,31 @@ input:focus-visible {
   color: #fff;
 }
 
-.reference-form-choice {
+.citation-form-choice {
   position: absolute;
   opacity: 0;
 }
 
-.reference-form-choice + .button {
+.citation-form-choice + .button {
   margin: 0 6px 8px 0;
   border-color: var(--border);
   background: var(--surface);
   color: var(--heading);
 }
 
-.reference-form-choice:checked + .button,
-.reference-form-choice + .button:hover {
+.citation-form-choice:checked + .button,
+.citation-form-choice + .button:hover {
   border-color: var(--primary);
   background: var(--primary);
   color: #fff;
 }
 
-.reference-form-choice:focus-visible + .button {
+.citation-form-choice:focus-visible + .button {
   outline: 3px solid #d19a39;
   outline-offset: 3px;
 }
 
-.reference-form-panel {
+.citation-form-panel {
   display: none;
   width: 100%;
   margin-top: 12px;
@@ -144,12 +144,12 @@ input:focus-visible {
   box-shadow: 0 3px 14px rgb(23 50 77 / 5%);
 }
 
-.reference-form-panel label:not(.button) {
+.citation-form-panel label:not(.button) {
   color: var(--heading);
   font-weight: 600;
 }
 
-.reference-form-panel input {
+.citation-form-panel input {
   display: block;
   width: 100%;
   max-width: 520px;
@@ -162,9 +162,9 @@ input:focus-visible {
   font: inherit;
 }
 
-#article-form:checked ~ .reference-forms .article-form,
-#book-form:checked ~ .reference-forms .book-form,
-#conference-article-form:checked ~ .reference-forms .conference-article-form {
+#article-form:checked ~ .citation-forms .article-form,
+#book-form:checked ~ .citation-forms .book-form,
+#conference-article-form:checked ~ .citation-forms .conference-article-form {
   display: block;
 }
 
@@ -187,5 +187,5 @@ input:focus-visible {
 @media (max-width: 600px) {
   .page-shell { width: calc(100% - 28px); padding: 24px 0 48px; }
   h1 { font-size: 1.75rem; }
-  .reference-form-panel, .citation-details { padding: 16px; }
+  .citation-form-panel, .citation-details { padding: 16px; }
 }

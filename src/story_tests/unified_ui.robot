@@ -40,7 +40,7 @@ Lomakkeissa ja lahdekorteissa on sama pyoristys
     Go To    ${HOME_URL}
     ${card_radius}=    Evaluate JavaScript    css=.source-card    (element) => getComputedStyle(element).borderRadius
     Go To    ${HOME_URL}/citations/new
-    ${form_radius}=    Evaluate JavaScript    css=.reference-form-panel.article-form    (element) => getComputedStyle(element).borderRadius
+    ${form_radius}=    Evaluate JavaScript    css=.citation-form-panel.article-form    (element) => getComputedStyle(element).borderRadius
     Should Be Equal    ${card_radius}    ${form_radius}
 
 Painikkeiden varitys on sama eri sivuilla
