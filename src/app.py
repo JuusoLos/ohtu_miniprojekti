@@ -51,7 +51,7 @@ def add_citation(fields, validate_citation, create_citation, type):
             "new_citations.html",
             values=values,
             error=str(error),
-            type="article", 
+            type=type, 
         ), 400
 
     except DuplicateCitationKeyError:
@@ -59,7 +59,7 @@ def add_citation(fields, validate_citation, create_citation, type):
             "new_citations.html",
             values=values,
             error="Viiteavain on jo käytössä.",
-            type="article",
+            type=type,
         ), 409
 
     return redirect(f"/citations/new?saved=1&type={type}", code=303)
