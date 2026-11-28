@@ -82,7 +82,7 @@
     <p>
       <label for="conf-author">Kirjoittaja</label><br>
       <input id="conf-author" name="author" required
-          {% if conference_article %} value="{{ conference_article.get('citation_key', '') }}" {% endif %}>
+          {% if conference_article %} value="{{ conference_article.get('author', '') }}" {% endif %}>
     </p>
     <p>
       <label for="conf-title">Otsikko</label><br>
