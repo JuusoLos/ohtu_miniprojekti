@@ -58,9 +58,7 @@ expected_bibtex = """@article{article1,
   year = {2019},
   conference_name = {International Conference on Interesting Topics},
   city = {New York},
-}
-
-"""
+}"""
 
 def test_generate_bibtex():
     result = generate_bibtex(citations)

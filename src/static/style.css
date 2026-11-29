@@ -204,6 +204,13 @@ input:focus-visible {
 
 .citation-details p:last-child { margin-bottom: 0; }
 .citation-details strong { color: var(--heading); }
+.bibtex-output {
+  margin: 0 0 20px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
 .back-link { display: inline-block; margin-top: 20px; font-weight: 600; }
 
 [role="status"] { color: #16643c; font-weight: 600; }

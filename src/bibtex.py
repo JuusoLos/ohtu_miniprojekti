@@ -7,4 +7,5 @@ def generate_bibtex(citations: list) -> str:
             if field not in ['id', 'citation_key', 'type']:
                 bibtex += f"  {field} = {{{value}}},\n"
         bibtex += "}\n\n"
+    bibtex = bibtex[:-2]
     return bibtex
