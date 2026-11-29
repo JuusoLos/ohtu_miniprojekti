@@ -1,6 +1,5 @@
 import pytest
 
-import app as web_routes
 from config import app, db
 from db_helper import setup_db
 from repositories.citation_repository import create_article, get_citations
