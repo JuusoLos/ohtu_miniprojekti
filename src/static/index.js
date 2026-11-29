@@ -1,7 +1,7 @@
 const citationCheckboxes = document.querySelectorAll(".source-card-checkbox");
 const selectionButton = document.querySelector("#toggle-citation-selection");
 const deleteButton = document.querySelector("#delete-citations-button");
-const deleteForm = document.querySelector("#delete-citations-form");
+const selectionForm = document.querySelector("#citation-selection-form");
 
 function updateSelectionButton() {
   const hasSelection = Array.from(citationCheckboxes).some(
@@ -31,13 +31,17 @@ if (selectionButton && deleteButton) {
   updateSelectionButton();
 }
 
-if (deleteForm) {
-  deleteForm.addEventListener("submit", (event) => {
-    const selectedCount = deleteForm.querySelectorAll(
+if (selectionForm) {
+  selectionForm.addEventListener("submit", (event) => {
+    const selectedCount = selectionForm.querySelectorAll(
       ".source-card-checkbox:checked"
     ).length;
     if (selectedCount === 0) {
       event.preventDefault();
+      return;
+    }
+
+    if (event.submitter?.id !== "delete-citations-button") {
       return;
     }
 

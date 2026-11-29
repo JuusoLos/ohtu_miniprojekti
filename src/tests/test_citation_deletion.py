@@ -1,5 +1,6 @@
 import pytest
 
+import app as web_routes
 from config import app, db
 from db_helper import setup_db
 from repositories.citation_repository import create_article, get_citations
@@ -41,7 +42,7 @@ def saved_citation_keys():
         return {citation.citation_key for citation in get_citations()}
 
 
-def test_delete_button_is_only_shown_when_citations_are_saved(client):
+def test_delete_and_bibtex_button_is_only_shown_when_citations_are_saved(client):
     empty_page = client.get("/")
 
     assert empty_page.status_code == 200
@@ -52,6 +53,11 @@ def test_delete_button_is_only_shown_when_citations_are_saved(client):
 
     assert page_with_citation.status_code == 200
     assert b'id="delete-citations-button"' in page_with_citation.data
+    page_html = page_with_citation.get_data(as_text=True)
+    assert '<form id="citation-selection-form" action="/bibtex"' in page_html
+    assert 'formaction="/citations/delete"' in page_html
+    assert 'id="generate-bibtex-button"' in page_html
+    assert "Luo BibTeX" in page_html
 
 
 def test_deleting_a_single_citation_removes_it(client):
@@ -101,4 +107,18 @@ def test_deleting_with_no_checked_citations_changes_nothing(client):
     response = client.post("/citations/delete", data={})
 
     assert response.status_code == 302
+    assert saved_citation_keys() == {"FIRST", "SECOND"}
+
+
+def test_bibtex_exports_only_checked_citations_without_deleting_them(client):
+    citation_ids = save_citations("FIRST", "SECOND")
+
+    response = client.post(
+        "/bibtex",
+        data={"citation_ids": str(citation_ids["FIRST"])},
+    )
+
+    assert response.status_code == 200
+    assert b"@article{FIRST," in response.data
+    assert b"@article{SECOND," not in response.data
     assert saved_citation_keys() == {"FIRST", "SECOND"}

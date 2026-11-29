@@ -90,7 +90,16 @@ def citation(id: int):
     if citation:
         return render_template("citation_page.html", citation=citation)
 
-    return redirect("/")    
+    return redirect("/")
+
+@app.route("/bibtex", methods=["POST"])
+def bibtex():
+    from bibtex import generate_bibtex
+
+    citation_ids = request.form.getlist("citation_ids")
+    citations = [get_citation_by_id(int(citation_id)) for citation_id in citation_ids]
+    bibtex = generate_bibtex(citations)
+    return render_template("bibtex_page.html", bibtex=bibtex)
 
 if __name__ == "__main__":
     app.run()
