@@ -1,4 +1,5 @@
-from flask import redirect, render_template, request, jsonify
+from flask import redirect, render_template, request, jsonify, send_file
+from io import BytesIO
 from db_helper import reset_db
 from config import app, test_env
 from repositories.citation_repository import get_citation_by_id, get_citations, create_book, create_article, create_conference_article, DuplicateCitationKeyError
@@ -99,7 +100,20 @@ def bibtex():
     citation_ids = request.form.getlist("citation_ids")
     citations = [get_citation_by_id(int(citation_id)) for citation_id in citation_ids]
     bibtex = generate_bibtex(citations)
-    return render_template("bibtex_page.html", bibtex=bibtex)
+    return render_template("bibtex_page.html", bibtex=bibtex, citation_ids=citation_ids)
+
+@app.route("/citations.bib", methods=["POST"])
+def download_bibtex():
+    bibtex = request.form.get("bibtex")
+    data = BytesIO(bibtex.encode("utf-8"))
+    data.seek(0)
+
+    return send_file(
+        data,
+        mimetype="application/x-bibtex",
+        as_attachment=True,
+        download_name="citations.bib",
+    )
 
 if __name__ == "__main__":
     app.run()
