@@ -1,6 +1,7 @@
 const citationCheckboxes = document.querySelectorAll(".source-card-checkbox");
 const selectionButton = document.querySelector("#toggle-citation-selection");
 const deleteButton = document.querySelector("#delete-citations-button");
+const bibtexButton = document.querySelector("#generate-bibtex-button");
 const selectionForm = document.querySelector("#citation-selection-form");
 
 function updateSelectionButton() {
@@ -11,9 +12,10 @@ function updateSelectionButton() {
     ? "Tyhjennä valinnat"
     : "Valitse kaikki";
   deleteButton.classList.toggle("is-selected", hasSelection);
+  bibtexButton.classList.toggle("is-selected", hasSelection);
 }
 
-if (selectionButton && deleteButton) {
+if (selectionButton && deleteButton && bibtexButton) {
   selectionButton.addEventListener("click", () => {
     const hasSelection = Array.from(citationCheckboxes).some(
       (checkbox) => checkbox.checked

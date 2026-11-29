@@ -9,6 +9,7 @@
   --primary-hover: #1e6267;
   --border: #d8e4e9;
   --danger: #b42330;
+  --danger-hover: #8c1b27;
   --radius: 10px;
 }
 
@@ -101,11 +102,35 @@ input:focus-visible {
   color: var(--danger);
 }
 
-.delete-button:hover,
-.delete-button.is-selected,
-.delete-button.is-selected:hover {
+.delete-button.is-selected {
   border-color: var(--danger);
   background: var(--danger);
+  color: #fff;
+}
+
+.delete-button:hover,
+.delete-button.is-selected:hover {
+  border-color: var(--danger-hover);
+  background: var(--danger-hover);
+  color: #fff;
+}
+
+.bibtex-button {
+  border-color: var(--primary);
+  background: var(--surface);
+  color: var(--primary);
+}
+
+.bibtex-button.is-selected {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+.bibtex-button:hover,
+.bibtex-button.is-selected:hover {
+  border-color: var(--primary-hover);
+  background: var(--primary-hover);
   color: #fff;
 }
 
