@@ -2,8 +2,16 @@
 
 {% block title %}BibTeX{% endblock %}
 
+{% block head %}
+<script src="{{ url_for('static', filename='bibtex.js') }}" defer></script>
+{% endblock %}
+
 {% block body %}
 <h1>BibTeX</h1>
 <pre class="citation-details bibtex-output">{{ bibtex }}</pre>
-<a class="button" href="/">Takaisin lähteisiin</a>
+<div class="bibtex-actions">
+  <a class="button" href="/">Takaisin lähteisiin</a>
+  <button id="copy-bibtex-button" type="button">Kopioi leikepöydälle</button>
+  <span id="copy-feedback" role="alert"></span>
+</div>
 {% endblock %}

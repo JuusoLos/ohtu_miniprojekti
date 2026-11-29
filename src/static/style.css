@@ -211,6 +211,12 @@ input:focus-visible {
   overflow-wrap: anywhere;
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
 }
+.bibtex-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
 .back-link { display: inline-block; margin-top: 20px; font-weight: 600; }
 
 [role="status"] { color: #16643c; font-weight: 600; }
