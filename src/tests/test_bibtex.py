@@ -33,6 +33,17 @@ citations = [
         conference_name="International Conference on Interesting Topics",
         city="New York",
         type="conference_article"
+    ),
+    Book(
+        id=4,
+        citation_key="book2",
+        author="Bob Brown",
+        title="Book with Missing Fields",
+        year=2019,
+        pages=None,
+        publisher=None,
+        edition=None,
+        type="book"
     )
 ]
 
@@ -58,6 +69,12 @@ expected_bibtex = """@article{article1,
   year = {2019},
   conference_name = {International Conference on Interesting Topics},
   city = {New York},
+}
+
+@book{book2,
+  author = {Bob Brown},
+  title = {Book with Missing Fields},
+  year = {2019},
 }"""
 
 def test_generate_bibtex():
