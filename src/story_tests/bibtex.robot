@@ -6,7 +6,7 @@ Suite Setup    Open And Configure Browser
 Suite Teardown    Close Browser
 
 *** Test Cases ***
-BibTeXin luonti kopioi ja lataa valitut lahteet
+BibTeXin voi luoda, kopioida leikepöydälle ja ladata
     Create Article    BibtexArticle
     Create Book    BibtexBook
     Create Conference Article    BibtexConference
