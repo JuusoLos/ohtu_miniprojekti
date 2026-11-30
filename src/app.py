@@ -75,7 +75,7 @@ def delete_citations():
 
 @app.route("/articles", methods=["POST"])
 def add_article():
-    return add_citation(("citation_key", "author", "title", "journal", "year", "type"), validate_article, create_article, "article")
+    return add_citation(("citation_key", "author", "title", "journal", "year", "type"), validate_article, update_article, "article")
 
 @app.route("/books", methods=["POST"])
 def add_book():

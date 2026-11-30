@@ -67,6 +67,64 @@ def get_citation_by_id(id: int) :
     if model:
         return row_to_model(model, row)
 
+def edit_article(article):
+    sql = text(
+        "INSERT INTO citations "
+        "(citation_key, author, title, journal, year, type) "
+        "VALUES (:citation_key, :author, :title, :journal, :year, :type)"
+    )
+
+    try:
+        db.session.execute(sql, article)
+        db.session.commit()
+    except IntegrityError as error:
+        db.session.rollback()
+        raise DuplicateCitationKeyError from error
+
+def edit_article(article):
+    sql = text(
+        "UPDATE citations "
+        "SET citation_key = :citation_key, author = :author, title = :title, journal = :journal, year = :year "
+        "WHERE id = :id"
+    )
+
+    try:
+        db.session.execute(sql, article)
+        db.session.commit()
+    except IntegrityError as error:
+        db.session.rollback()
+        raise DuplicateCitationKeyError from error
+
+def edit_book(book):
+    sql = text(
+        "UPDATE citations "
+        "SET citation_key = :citation_key, author = :author, title = :title, "
+        "year = :year, pages = :pages, publisher = :publisher, edition = :edition"
+        "WHERE id = :id"
+    )
+
+    try:
+        db.session.execute(sql, book)
+        db.session.commit()
+    except IntegrityError as error:
+        db.session.rollback()
+        raise DuplicateCitationKeyError from error
+
+def edit_conference_article(conference_article):
+    sql = text(
+        "UPDATE citations "
+        "SET citation_key = :citation_key, author = :author, title = :title, "
+        "year = :year, conference_name = :conference_name, city = :city, "
+        "WHERE id = :id"
+    )
+
+    try:
+        db.session.execute(sql, conference_article)
+        db.session.commit()
+    except IntegrityError as error:
+        db.session.rollback()
+        raise DuplicateCitationKeyError from error
+
 def create_article(article):
     sql = text(
         "INSERT INTO citations "
