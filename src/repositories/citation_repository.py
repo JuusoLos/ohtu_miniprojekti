@@ -64,8 +64,54 @@ def get_citation_by_id(id: int) :
         "conference_article": ConferenceArticle,
     }
     model = model_by_type.get(row._mapping["type"])
-    if model:
-        return row_to_model(model, row)
+    if model is None:
+        return None
+
+    return row_to_model(model, row)
+
+def update_article(article):
+    sql = text(
+        "UPDATE citations "
+        "SET citation_key = :citation_key, author = :author, title = :title, journal = :journal, year = :year "
+        "WHERE id = :id"
+    )
+
+    try:
+        db.session.execute(sql, article)
+        db.session.commit()
+    except IntegrityError as error:
+        db.session.rollback()
+        raise DuplicateCitationKeyError from error
+
+def update_book(book):
+    sql = text(
+        "UPDATE citations "
+        "SET citation_key = :citation_key, author = :author, title = :title, "
+        "year = :year, pages = :pages, publisher = :publisher, edition = :edition "
+        "WHERE id = :id"
+    )
+
+    try:
+        db.session.execute(sql, book)
+        db.session.commit()
+    except IntegrityError as error:
+        db.session.rollback()
+        raise DuplicateCitationKeyError from error
+
+def update_conference_article(conference_article):
+    sql = text(
+        "UPDATE citations "
+        "SET citation_key = :citation_key, author = :author, title = :title, "
+        "year = :year, conference_name = :conference_name, city = :city "
+        "WHERE id = :id"
+    )
+
+    try:
+        db.session.execute(sql, conference_article)
+        db.session.commit()
+    except IntegrityError as error:
+        db.session.rollback()
+        raise DuplicateCitationKeyError from error
 
 def create_article(article):
     sql = text(
