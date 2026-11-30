@@ -56,9 +56,9 @@
       {% if citation.type == "article" %}
         {{ article_form(values, url_for("edit_article", id=citation.id)) }}
       {% elif citation.type == "book" %}
-        {{ book_form(values, url_for("edit_article", id=citation.id)) }}
+        {{ book_form(values, url_for("edit_book", id=citation.id)) }}
       {% elif citation.type == "conference_article" %}
-        {{ conference_article_form(values, url_for("edit_article", id=citation.id)) }}
+        {{ conference_article_form(values, url_for("edit_conference_article", id=citation.id)) }}
       {% endif %}
     </div>
   </div>

@@ -87,7 +87,7 @@ def update_book(book):
     sql = text(
         "UPDATE citations "
         "SET citation_key = :citation_key, author = :author, title = :title, "
-        "year = :year, pages = :pages, publisher = :publisher, edition = :edition"
+        "year = :year, pages = :pages, publisher = :publisher, edition = :edition "
         "WHERE id = :id"
     )
 
@@ -102,7 +102,7 @@ def update_conference_article(conference_article):
     sql = text(
         "UPDATE citations "
         "SET citation_key = :citation_key, author = :author, title = :title, "
-        "year = :year, conference_name = :conference_name, city = :city, "
+        "year = :year, conference_name = :conference_name, city = :city "
         "WHERE id = :id"
     )
 
