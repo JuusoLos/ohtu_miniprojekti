@@ -10,6 +10,9 @@ CITATION_TYPE_LABELS = {
     "book": "Kirja",
     "conference_article": "Konferenssijulkaisu",
 }
+ARTICLE_FIELDS = ("citation_key", "author", "title", "journal", "year", "type")
+BOOK_FIELDS = ("citation_key", "author", "title", "year", "conference_name", "city", "type")
+CONFERENCE_ARTICLE_FIELDS = ("citation_key", "author", "title", "year", "pages", "publisher", "edition", "type")
 
 @app.route("/")
 def index():
@@ -34,7 +37,6 @@ def new_article():
         saved=request.args.get("saved") == "1",
         type=request.args.get("type", "article")
     )
-
 
 def add_citation(fields, validate_citation, create_citation, type):
     values = {
@@ -75,15 +77,15 @@ def delete_citations():
 
 @app.route("/articles", methods=["POST"])
 def add_article():
-    return add_citation(("citation_key", "author", "title", "journal", "year", "type"), validate_article, update_article, "article")
+    return add_citation(ARTICLE_FIELDS, validate_article, create_article, "article")
 
 @app.route("/books", methods=["POST"])
 def add_book():
-    return add_citation(("citation_key", "author", "title", "year", "pages", "publisher", "edition", "type"),  validate_book, create_book, "book")
+    return add_citation(BOOK_FIELDS, validate_book, create_book, "book")
 
 @app.route("/conference_articles", methods=["POST"])
 def add_conference_article():
-    return add_citation(("citation_key", "author", "title", "year", "conference_name", "city", "type"),  validate_conference_article, create_conference_article, "conference_article")
+    return add_citation(CONFERENCE_ARTICLE_FIELDS, validate_conference_article, create_conference_article, "conference_article")
 
 @app.route("/citations/<int:id>")
 def citation(id: int):
@@ -92,6 +94,52 @@ def citation(id: int):
         return render_template("citation_page.html", citation=citation)
 
     return redirect("/")
+
+def edit_citation(fields, validate_citation, edit_citation, id):
+    new_citation = get_citation_by_id(id)
+    if not new_citation:
+        return redirect("/")
+
+    current_values = new_citation.to_dict()
+    new_values = {
+        field: request.form.get(field, current_values.get(field, "")).strip()
+        for field in fields
+    }
+    new_values["id"] = id
+
+    try:
+        new_citation = validate_citation(new_values)
+        edit_citation(new_citation)
+
+    except ValueError as error:
+        return render_template(
+            "citation_page.html",
+            values=new_values,
+            error=str(error),
+            type=type,
+        ), 400
+
+    except DuplicateCitationKeyError:
+        return render_template(
+            "citation_page.html",
+            values=new_values,
+            error="Viiteavain on jo käytössä.",
+            type=type,
+        ), 409
+
+    return redirect(f"/citations/{id}", code=303)
+
+@app.route("/citations/<int:id>/articles")
+def edit_article(id: int):
+    return edit_citation(ARTICLE_FIELDS, validate_article, edit_article, id)
+
+@app.route("/citations/<int:id>/books")
+def edit_book(id: int):
+    return edit_citation(BOOK_FIELDS, validate_book, edit_conference_article, id)
+
+@app.route("/citations/<int:id>/conference_articles")
+def edit_conference_article(id: int):
+    return edit_citation(CONFERENCE_ARTICLE_FIELDS, validate_conference_article, edit_conference_article, id)
 
 @app.route("/bibtex", methods=["POST"])
 def bibtex():
