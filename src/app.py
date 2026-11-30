@@ -90,11 +90,13 @@ def add_conference_article():
 @app.route("/citations/<int:id>")
 def citation(id: int):
     citation = get_citation_by_id(id)
-    values = citation.to_dict()
-    if citation:
-        return render_template("citation_page.html", citation=citation, values=values)
 
-    return redirect("/")
+    if not citation:
+        return redirect("/")
+
+    values = citation.to_dict()
+    return render_template("citation_page.html", citation=citation, values=values)
+
 
 def edit_citation(fields, validate_citation, update_citation, id):
     current_citation = get_citation_by_id(id)
