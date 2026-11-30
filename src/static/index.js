@@ -1,7 +1,8 @@
 const citationCheckboxes = document.querySelectorAll(".source-card-checkbox");
 const selectionButton = document.querySelector("#toggle-citation-selection");
 const deleteButton = document.querySelector("#delete-citations-button");
-const deleteForm = document.querySelector("#delete-citations-form");
+const bibtexButton = document.querySelector("#generate-bibtex-button");
+const selectionForm = document.querySelector("#citation-selection-form");
 
 function updateSelectionButton() {
   const hasSelection = Array.from(citationCheckboxes).some(
@@ -11,9 +12,10 @@ function updateSelectionButton() {
     ? "Tyhjennä valinnat"
     : "Valitse kaikki";
   deleteButton.classList.toggle("is-selected", hasSelection);
+  bibtexButton.classList.toggle("is-selected", hasSelection);
 }
 
-if (selectionButton && deleteButton) {
+if (selectionButton && deleteButton && bibtexButton) {
   selectionButton.addEventListener("click", () => {
     const hasSelection = Array.from(citationCheckboxes).some(
       (checkbox) => checkbox.checked
@@ -31,13 +33,17 @@ if (selectionButton && deleteButton) {
   updateSelectionButton();
 }
 
-if (deleteForm) {
-  deleteForm.addEventListener("submit", (event) => {
-    const selectedCount = deleteForm.querySelectorAll(
+if (selectionForm) {
+  selectionForm.addEventListener("submit", (event) => {
+    const selectedCount = selectionForm.querySelectorAll(
       ".source-card-checkbox:checked"
     ).length;
     if (selectedCount === 0) {
       event.preventDefault();
+      return;
+    }
+
+    if (event.submitter?.id !== "delete-citations-button") {
       return;
     }
 

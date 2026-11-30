@@ -9,6 +9,7 @@
   --primary-hover: #1e6267;
   --border: #d8e4e9;
   --danger: #b42330;
+  --danger-hover: #8c1b27;
   --radius: 10px;
 }
 
@@ -101,11 +102,35 @@ input:focus-visible {
   color: var(--danger);
 }
 
-.delete-button:hover,
-.delete-button.is-selected,
-.delete-button.is-selected:hover {
+.delete-button.is-selected {
   border-color: var(--danger);
   background: var(--danger);
+  color: #fff;
+}
+
+.delete-button:hover,
+.delete-button.is-selected:hover {
+  border-color: var(--danger-hover);
+  background: var(--danger-hover);
+  color: #fff;
+}
+
+.bibtex-button {
+  border-color: var(--primary);
+  background: var(--surface);
+  color: var(--primary);
+}
+
+.bibtex-button.is-selected {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+.bibtex-button:hover,
+.bibtex-button.is-selected:hover {
+  border-color: var(--primary-hover);
+  background: var(--primary-hover);
   color: #fff;
 }
 
@@ -179,6 +204,19 @@ input:focus-visible {
 
 .citation-details p:last-child { margin-bottom: 0; }
 .citation-details strong { color: var(--heading); }
+.bibtex-output {
+  margin: 0 0 20px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.bibtex-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
 .back-link { display: inline-block; margin-top: 20px; font-weight: 600; }
 
 [role="status"] { color: #16643c; font-weight: 600; }

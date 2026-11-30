@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+
+{% block title %}BibTeX{% endblock %}
+
+{% block head %}
+<script src="{{ url_for('static', filename='bibtex.js') }}" defer></script>
+{% endblock %}
+
+{% block body %}
+<h1>BibTeX</h1>
+<pre class="citation-details bibtex-output">{{ bibtex }}</pre>
+<div class="bibtex-actions">
+  <a class="button" href="/">Takaisin lähteisiin</a>
+  <button id="copy-bibtex-button" type="button">Kopioi leikepöydälle</button>
+  <form action="/citations.bib" method="post">
+    <input type="hidden" name="bibtex" value="{{ bibtex }}">
+    <button type="submit">Lataa .bib-tiedostona</button>
+  </form>
+  <span id="copy-feedback" role="alert"></span>
+</div>
+{% endblock %}
