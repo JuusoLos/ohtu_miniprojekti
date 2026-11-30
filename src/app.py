@@ -97,11 +97,11 @@ def citation(id: int):
     return redirect("/")
 
 def edit_citation(fields, validate_citation, update_citation, id):
-    new_citation = get_citation_by_id(id)
-    if not new_citation:
+    current_citation = get_citation_by_id(id)
+    if not current_citation:
         return redirect("/")
 
-    current_values = new_citation.to_dict()
+    current_values = current_citation.to_dict()
     new_values = {
         field: request.form.get(field, current_values.get(field, "")).strip()
         for field in fields
@@ -116,7 +116,7 @@ def edit_citation(fields, validate_citation, update_citation, id):
     except ValueError as error:
         return render_template(
             "citation_page.html",
-            citation=new_citation,
+            citation=current_citation,
             values=new_values,
             error=str(error),
         ), 400
@@ -124,7 +124,7 @@ def edit_citation(fields, validate_citation, update_citation, id):
     except DuplicateCitationKeyError:
         return render_template(
             "citation_page.html",
-            citation=new_citation,
+            citation=current_citation,
             values=new_values,
             error="Viiteavain on jo käytössä.",
         ), 409
