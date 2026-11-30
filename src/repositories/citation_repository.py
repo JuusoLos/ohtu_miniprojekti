@@ -64,24 +64,12 @@ def get_citation_by_id(id: int) :
         "conference_article": ConferenceArticle,
     }
     model = model_by_type.get(row._mapping["type"])
-    if model:
-        return row_to_model(model, row)
+    if model is None:
+        return None
 
-def edit_article(article):
-    sql = text(
-        "INSERT INTO citations "
-        "(citation_key, author, title, journal, year, type) "
-        "VALUES (:citation_key, :author, :title, :journal, :year, :type)"
-    )
+    return row_to_model(model, row)
 
-    try:
-        db.session.execute(sql, article)
-        db.session.commit()
-    except IntegrityError as error:
-        db.session.rollback()
-        raise DuplicateCitationKeyError from error
-
-def edit_article(article):
+def update_article(article):
     sql = text(
         "UPDATE citations "
         "SET citation_key = :citation_key, author = :author, title = :title, journal = :journal, year = :year "
@@ -95,7 +83,7 @@ def edit_article(article):
         db.session.rollback()
         raise DuplicateCitationKeyError from error
 
-def edit_book(book):
+def update_book(book):
     sql = text(
         "UPDATE citations "
         "SET citation_key = :citation_key, author = :author, title = :title, "
@@ -110,7 +98,7 @@ def edit_book(book):
         db.session.rollback()
         raise DuplicateCitationKeyError from error
 
-def edit_conference_article(conference_article):
+def update_conference_article(conference_article):
     sql = text(
         "UPDATE citations "
         "SET citation_key = :citation_key, author = :author, title = :title, "

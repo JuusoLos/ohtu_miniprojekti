@@ -5,7 +5,12 @@
 {% block body %}
 <h1>{{ citation.title }}</h1>
 
-<input type="checkbox" id="show-edit-form">
+{% if error %}
+  <p role="alert">{{ error }}</p>
+  <input type="checkbox" id="show-edit-form" checked>
+{% else %}
+  <input type="checkbox" id="show-edit-form">
+{% endif%}
 
 <div id="citation-page-actions">
   <div class="show-edit-form-off">
