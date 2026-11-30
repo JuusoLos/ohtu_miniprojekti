@@ -202,6 +202,13 @@ input:focus-visible {
   box-shadow: 0 3px 14px rgb(23 50 77 / 5%);
 }
 
+.citation-details form {
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+}
+
 .citation-details p:last-child { margin-bottom: 0; }
 .citation-details strong { color: var(--heading); }
 .bibtex-output {
@@ -221,6 +228,28 @@ input:focus-visible {
 
 [role="status"] { color: #16643c; font-weight: 600; }
 [role="alert"] { color: var(--danger); font-weight: 600; }
+
+#show-edit-form,
+.citation-form-choice,
+.show-edit-form-on {
+  display: none;
+}
+
+#show-edit-form:checked ~ .show-edit-form-off,
+#show-edit-form:checked ~ #citation-page-actions .show-edit-form-off,
+#show-edit-form:checked ~ .citation-details .show-edit-form-off {
+  display: none;
+}
+
+#show-edit-form:checked ~ .show-edit-form-on,
+#show-edit-form:checked ~ #citation-page-actions .show-edit-form-on,
+#show-edit-form:checked ~ .citation-details .show-edit-form-on {
+  display: block;
+}
+
+#citation-page-actions {
+  margin-bottom: 20px;
+}
 
 @media (max-width: 600px) {
   .page-shell { width: calc(100% - 28px); padding: 24px 0 48px; }

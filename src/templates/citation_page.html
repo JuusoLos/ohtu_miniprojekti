@@ -4,30 +4,59 @@
 
 {% block body %}
 <h1>{{ citation.title }}</h1>
+
+<input type="checkbox" id="show-edit-form">
+
+<div id="citation-page-actions">
+  <div class="show-edit-form-off">
+    <label class="button" for="show-edit-form">Muokkaa</label>
+  </div>
+  <div class="show-edit-form-on">
+    <label class="button" for="show-edit-form">Takaisin</label>
+  </div>
+</div>
+
+
 <div class="citation-details">
-  {% if citation.type == 'conference_article' %}
-    <p><strong>Viiteavain:</strong> {{ citation.citation_key }}</p>
-    <p><strong>Tekijä:</strong> {{ citation.author }}</p>
-    <p><strong>Konferenssin nimi:</strong> {{ citation.conference_name }}</p>
-    <p><strong>Kaupunki:</strong> {{ citation.city }}</p>
-    <p><strong>Vuosi:</strong> {{ citation.year }}</p>
-  {% elif citation.type == 'book' %}
-    <p><strong>Viiteavain:</strong> {{ citation.citation_key }}</p>
-    <p><strong>Tekijä:</strong> {{ citation.author }}</p>
-    <p><strong>Vuosi:</strong> {{ citation.year }}</p>
-    <p><strong>Kustantaja:</strong> {{ citation.publisher }}</p>
-    {% if citation.pages %}
-      <p><strong>Sivut:</strong> {{ citation.pages }}</p>
+  <div class="show-edit-form-off" >
+    {% if citation.type == "article" %}
+      <p><strong>Viiteavain:</strong> {{ citation.citation_key }}</p>
+      <p><strong>Tekijä:</strong> {{ citation.author }}</p>
+      <p><strong>Julkaisu:</strong> {{ citation.journal }}</p>
+      <p><strong>Vuosi:</strong> {{ citation.year }}</p>
+    {% elif citation.type == "book" %}
+      <p><strong>Viiteavain:</strong> {{ citation.citation_key }}</p>
+      <p><strong>Tekijä:</strong> {{ citation.author }}</p>
+      <p><strong>Vuosi:</strong> {{ citation.year }}</p>
+      <p><strong>Kustantaja:</strong> {{ citation.publisher }}</p>
+      {% if citation.pages %}
+        <p><strong>Sivut:</strong> {{ citation.pages }}</p>
+      {% endif %}
+      {% if citation.edition %}
+        <p><strong>Painos:</strong> {{ citation.edition }}</p>
+      {% endif %}
+    {% elif citation.type == 'conference_article' %}
+      <p><strong>Viiteavain:</strong> {{ citation.citation_key }}</p>
+      <p><strong>Tekijä:</strong> {{ citation.author }}</p>
+      <p><strong>Konferenssin nimi:</strong> {{ citation.conference_name }}</p>
+      <p><strong>Kaupunki:</strong> {{ citation.city }}</p>
+      <p><strong>Vuosi:</strong> {{ citation.year }}</p>
     {% endif %}
-    {% if citation.edition %}
-      <p><strong>Painos:</strong> {{ citation.edition }}</p>
-    {% endif %}
-  {% elif citation.type == 'article' %}
-    <p><strong>Viiteavain:</strong> {{ citation.citation_key }}</p>
-    <p><strong>Tekijä:</strong> {{ citation.author }}</p>
-    <p><strong>Julkaisu:</strong> {{ citation.journal }}</p>
-    <p><strong>Vuosi:</strong> {{ citation.year }}</p>
-  {% endif %}
+  </div>
+  <div class="show-edit-form-on">
+    <input class="citation-form-choice" type="checkbox" id="article-form" checked>
+    <input class="citation-form-choice" type="checkbox" id="book-form" checked>
+    <input class="citation-form-choice" type="checkbox" id="conference-article-form" checked>
+    <div class="citation-forms">
+      {% if citation.type == "article" %}
+        {{ article_form(values, url_for("edit_article", id=citation.id)) }}
+      {% elif citation.type == "book" %}
+        {{ book_form(values, url_for("edit_article", id=citation.id)) }}
+      {% elif citation.type == "conference_article" %}
+        {{ conference_article_form(values, url_for("edit_article", id=citation.id)) }}
+      {% endif %}
+    </div>
+  </div>
 </div>
 <a class="back-link" href="/">Takaisin lähteisiin</a>
 {% endblock %}

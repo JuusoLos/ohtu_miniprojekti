@@ -90,8 +90,9 @@ def add_conference_article():
 @app.route("/citations/<int:id>")
 def citation(id: int):
     citation = get_citation_by_id(id)
+    values = citation.to_dict()
     if citation:
-        return render_template("citation_page.html", citation=citation)
+        return render_template("citation_page.html", citation=citation, values=values)
 
     return redirect("/")
 
@@ -105,7 +106,7 @@ def edit_citation(fields, validate_citation, edit_citation, id):
         field: request.form.get(field, current_values.get(field, "")).strip()
         for field in fields
     }
-    new_values["id"] = id
+    new_values["id"] = id 
 
     try:
         new_citation = validate_citation(new_values)
@@ -116,7 +117,6 @@ def edit_citation(fields, validate_citation, edit_citation, id):
             "citation_page.html",
             values=new_values,
             error=str(error),
-            type=type,
         ), 400
 
     except DuplicateCitationKeyError:
@@ -124,7 +124,6 @@ def edit_citation(fields, validate_citation, edit_citation, id):
             "citation_page.html",
             values=new_values,
             error="Viiteavain on jo käytössä.",
-            type=type,
         ), 409
 
     return redirect(f"/citations/{id}", code=303)
