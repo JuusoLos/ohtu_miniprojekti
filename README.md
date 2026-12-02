@@ -11,4 +11,4 @@
 
 ## Testikattavuus
 
-[Yksikk�testien kattavuusraportti](docs/testikattavuus.txt)
+[Yksikkötestien kattavuusraportti](docs/testikattavuus.txt)

@@ -1,5 +1,13 @@
-﻿Name                Stmts   Miss  Cover   Missing
--------------------------------------------------
-src\validation.py      27      3    89%   11, 23, 39
--------------------------------------------------
-TOTAL                  27      3    89%
+﻿Name                                      Stmts   Miss  Cover
+-------------------------------------------------------------
+src\app.py                                   94     25    73%
+src\bibtex.py                                12      0   100%
+src\config.py                                11      0   100%
+src\db_helper.py                             28      4    86%
+src\entities\article.py                       5      0   100%
+src\entities\book.py                          5      0   100%
+src\entities\conference_article.py            5      0   100%
+src\repositories\citation_repository.py     102     47    54%
+src\validation.py                            27      3    89%
+-------------------------------------------------------------
+TOTAL                                       289     79    73%
