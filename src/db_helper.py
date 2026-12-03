@@ -52,10 +52,13 @@ def setup_db():
   schema_path = os.path.join(os.path.dirname(__file__), 'schema.sql')
   with open(schema_path, 'r') as f:
     schema_sql = f.read().strip()
-  
-  sql = text(schema_sql)
-  db.session.execute(sql)
-  db.session.commit()
+
+  raw = db.engine.raw_connection()
+  try:
+      raw.executescript(schema_sql)
+      raw.commit()
+  finally:
+      raw.close()
 
 if __name__ == "__main__":
     with app.app_context():

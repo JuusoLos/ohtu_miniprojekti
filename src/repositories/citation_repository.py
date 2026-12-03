@@ -3,7 +3,7 @@ from sqlalchemy.exc import IntegrityError
 
 from config import db
 
-from utils import row_to_model
+from .utils import row_to_model
 from entities.article import Article
 from entities.book import Book
 from entities.conference_article import ConferenceArticle

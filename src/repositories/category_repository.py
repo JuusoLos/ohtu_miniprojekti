@@ -2,7 +2,7 @@ from sqlalchemy import text
 
 from config import db
 
-from utils import row_to_model
+from .utils import row_to_model
 from entities.category import Category
 
 def get_categories():
