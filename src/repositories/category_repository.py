@@ -10,7 +10,7 @@ def get_categories():
     rows = db.session.execute(sql).fetchall()
     return [row_to_model(Category, row) for row in rows]
 
-def get_categories_by_citation_id_(citation_id: int):
+def get_categories_by_citation_id(citation_id: int):
     sql = text(
         "SELECT c.id, c.name "
         "FROM category from c "
