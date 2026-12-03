@@ -1,4 +1,3 @@
-import inspect
 from sqlalchemy import bindparam, text
 from sqlalchemy.exc import IntegrityError
 
