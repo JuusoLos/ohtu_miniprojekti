@@ -1,21 +1,15 @@
-import inspect
 from sqlalchemy import bindparam, text
 from sqlalchemy.exc import IntegrityError
 
 from config import db
 
+from .utils import row_to_model
 from entities.article import Article
 from entities.book import Book
 from entities.conference_article import ConferenceArticle
 
 class DuplicateCitationKeyError(Exception):
     """Viiteavain on jo kaytossa."""
-
-def row_to_model(cls, row):
-    params = inspect.signature(cls.__init__).parameters
-    fields = [p for p in params if p != "self"]
-    data = row._mapping
-    return cls(**{f: data[f] for f in fields})
 
 def get_articles():
     sql = text("SELECT * FROM citations WHERE type='article'")
