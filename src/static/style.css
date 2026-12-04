@@ -224,7 +224,7 @@ input:focus-visible {
   align-items: center;
   gap: 10px;
 }
-.back-link { display: inline-block; margin-top: 20px; font-weight: 600; }
+.back-link { margin-top: 20px; }
 
 [role="status"] { color: #16643c; font-weight: 600; }
 [role="alert"] { color: var(--danger); font-weight: 600; }
