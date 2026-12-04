@@ -2,7 +2,7 @@ from flask import redirect, render_template, request, jsonify, send_file
 from io import BytesIO
 from db_helper import reset_db
 from config import app, test_env
-from repositories.citation_repository import get_citation_by_id, get_citations, create_book, create_article, create_conference_article, DuplicateCitationKeyError, update_article, update_book, update_conference_article
+from repositories.citation_repository import get_citation_by_id, get_citations, search_citations, create_book, create_article, create_conference_article, DuplicateCitationKeyError, update_article, update_book, update_conference_article
 from validation import validate_article, validate_book, validate_conference_article
 
 CITATION_TYPE_LABELS = {
@@ -16,9 +16,12 @@ CONFERENCE_ARTICLE_FIELDS = ("citation_key", "author", "title", "year", "confere
 
 @app.route("/")
 def index():
+    query = request.args.get("q", "").strip()
+    citations = search_citations(query) if query else get_citations()
     return render_template(
         "index.html",
-        citations=get_citations(),
+        citations=citations,
+        search_query=query,
         citation_type_labels=CITATION_TYPE_LABELS,
     ) 
 
