@@ -8,7 +8,6 @@
 
 {% block body %}
 <h1>BibTeX</h1>
-<pre class="citation-details bibtex-output">{{ bibtex }}</pre>
 <div class="bibtex-actions">
   <a class="button" href="/">Takaisin lähteisiin</a>
   <button id="copy-bibtex-button" type="button">Kopioi leikepöydälle</button>
@@ -18,4 +17,5 @@
   </form>
   <span id="copy-feedback" role="alert"></span>
 </div>
+<pre class="citation-details bibtex-output">{{ bibtex }}</pre>
 {% endblock %}
