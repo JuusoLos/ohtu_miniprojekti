@@ -32,7 +32,10 @@ def get_conference_article():
 def get_citations():
     sql = text("SELECT * FROM citations")
     rows = db.session.execute(sql).fetchall()
+    return _rows_to_citations(rows)
 
+
+def _rows_to_citations(rows):
     model_by_type = {
         "article": Article,
         "book": Book,
@@ -45,6 +48,38 @@ def get_citations():
         if model:
             citations.append(row_to_model(model, row))
     return citations
+
+
+def search_citations(query: str):
+    """Hae lähteitä niiden kentistä ja liitettyjen kategorioiden nimistä."""
+    query = query.strip()
+    if not query:
+        return get_citations()
+
+    columns = (
+        "citation_key", "author", "title", "journal", "year", "pages",
+        "publisher", "edition", "conference_name", "city", "type",
+    )
+    clauses = [
+        f"CAST(c.{column} AS TEXT) LIKE :pattern ESCAPE '\\'"
+        for column in columns
+    ]
+    # EXISTS ei monista lähdettä, vaikka sillä olisi useita osuvia kategorioita.
+    sql = text(
+        "SELECT c.* FROM citations AS c WHERE ("
+        + " OR ".join(clauses)
+        + ") OR EXISTS ("
+        "SELECT 1 FROM citation_categories AS cc "
+        "JOIN category AS cat ON cat.id = cc.category_id "
+        "WHERE cc.citation_id = c.id "
+        "AND cat.name LIKE :pattern ESCAPE '\\'"
+        ") ORDER BY c.id"
+    )
+    # Prosentti, alaviiva ja kenoviiva ovat tavallisia hakumerkkejä.
+    literal = query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    rows = db.session.execute(sql, {"pattern": f"%{literal}%"}).fetchall()
+    return _rows_to_citations(rows)
+
 
 def get_citation_by_id(id: int) :
     sql = text("SELECT * FROM citations WHERE id = :id")
