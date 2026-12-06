@@ -212,7 +212,7 @@ input:focus-visible {
 .citation-details p:last-child { margin-bottom: 0; }
 .citation-details strong { color: var(--heading); }
 .bibtex-output {
-  margin: 0 0 20px;
+  margin: 20px 0 0;
   overflow-x: auto;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
