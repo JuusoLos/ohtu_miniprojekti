@@ -293,3 +293,14 @@ def render_page():
             )
         case _:
             return redirect(url_for("index"))
+
+
+@app.route("/categories", methods=["GET"])
+def categories():
+    from repositories.category_repository import get_categories
+    categories = get_categories()
+    return render_template("categories.html", categories=categories)
+
+
+if __name__ == "__main__":
+    app.run()
