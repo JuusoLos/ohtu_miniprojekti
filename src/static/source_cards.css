@@ -79,3 +79,42 @@
   cursor: pointer;
   accent-color: var(--primary);
 }
+
+.citation-search {
+  margin-bottom: 16px;
+}
+
+.citation-search label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.citation-search-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.citation-search-controls input {
+  flex: 1 1 280px;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.search-clear-button {
+  background: var(--surface);
+  color: var(--primary);
+}
+
+.search-summary {
+  margin-bottom: 16px;
+  font-weight: 600;
+}

@@ -9,6 +9,21 @@
 
 {% block body %}
 <h1>Lähteet</h1>
+<form action="/" method="get" class="citation-search" role="search">
+  <label for="citation-search-input">Hae lähteitä</label>
+  <div class="citation-search-controls">
+    <input id="citation-search-input" type="search" name="q"
+           value="{{ search_query }}"
+           placeholder="Hae kaikista lähdetiedoista ja kategorioista">
+    <button id="citation-search-button" type="submit">Hae</button>
+    {% if search_query %}
+    <a class="button search-clear-button" href="/">Tyhjennä haku</a>
+    {% endif %}
+  </div>
+</form>
+{% if search_query %}
+<p class="search-summary" role="status">Hakutuloksia: {{ citations|length }}</p>
+{% endif %}
 <div class="homepage-actions">
   <a class="button" href="/citations/new">Lisää lähde</a>
   {% if citations %}
@@ -39,6 +54,10 @@
   </ul>
 </form>
 {% else %}
-<p>Ei lisättyjä lähteitä.</p>
+  {% if search_query %}
+  <p>Hakua vastaavia lähteitä ei löytynyt.</p>
+  {% else %}
+  <p>Ei lisättyjä lähteitä.</p>
+  {% endif %}
 {% endif %}
 {% endblock %}

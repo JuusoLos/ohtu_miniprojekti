@@ -70,3 +70,66 @@ def test_card_stylesheet_is_served(client):
     response = client.get("/static/source_cards.css")
     assert response.status_code == 200
     assert b".source-card" in response.data
+
+
+def test_home_search_field_and_empty_result(client):
+    html = get_home(client)
+    assert 'name="q"' in html
+    assert 'role="search"' in html
+    response = client.get("/?q=ei-loydy")
+    assert response.status_code == 200
+    assert "Hakua vastaavia lähteitä ei löytynyt." in response.get_data(as_text=True)
+
+
+def test_home_search_filters_citations_by_title(client):
+    with app.app_context():
+        for key, title in (("BOOK123", "Algoritmit"), ("BOOK456", "Tietokannat")):
+            create_article({
+                "citation_key": key, "author": "Tekijä", "title": title,
+                "journal": "Julkaisu", "year": 2026, "type": "article",
+            })
+
+    response = client.get("/?q=ALGOR")
+    html = response.get_data(as_text=True)
+    assert response.status_code == 200
+    assert html.count('class="source-card"') == 1
+    assert "Algoritmit" in html
+    assert "Tietokannat" not in html
+    assert 'value="ALGOR"' in html
+    assert 'href="/"' in html
+
+
+def test_home_search_matches_other_fields(client):
+    with app.app_context():
+        create_article({
+            "citation_key": "KEY123", "author": "Tove Jansson", "title": "Muumi",
+            "journal": "Kirjallisuuslehti", "year": 2025, "type": "article",
+        })
+
+    for query in ("jansson", "kirjallisuuslehti", "KEY123", "2025"):
+        response = client.get("/", query_string={"q": query})
+        html = response.get_data(as_text=True)
+        assert html.count('class="source-card"') == 1
+        assert "Muumi" in html
+
+
+def test_home_search_by_category(client):
+    from sqlalchemy import text
+
+    with app.app_context():
+        create_article({
+            "citation_key": "KEYCAT", "author": "Tekijä", "title": "Löydettävä",
+            "journal": "Lehti", "year": 2025, "type": "article",
+        })
+        db.session.execute(text("INSERT INTO category(name) VALUES ('Tietoturva')"))
+        db.session.execute(text(
+            "INSERT INTO citation_categories (citation_id, category_id) "
+            "SELECT c.id, cat.id FROM citations c CROSS JOIN category cat "
+            "WHERE c.citation_key = 'KEYCAT' AND cat.name = 'Tietoturva'"
+        ))
+        db.session.commit()
+
+    response = client.get("/", query_string={"q": "TIETOTURVA"})
+    html = response.get_data(as_text=True)
+    assert html.count('class="source-card"') == 1
+    assert "Löydettävä" in html
