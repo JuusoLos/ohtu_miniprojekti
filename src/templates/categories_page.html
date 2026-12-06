@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block title %}Kategoriat{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='source_cards.css') }}">
+{% endblock %}
+
+{% block body %}
+
+<h1>Kategoriat</h1>
+<div class="homepage-actions">
+  <a class="button" href="/">Takaisin lähteisiin</a>
+</div>
+
+{% if categories %}
+{% for category in categories %}
+  <details name="category-accordion">
+    <summary>{{ category.name }}</summary>
+    <ul class="source-card-list">
+      {% for citation in category.citations %}
+      <li class="source-card">
+        <div class="source-card-title">
+          <a class="source-card-link" href="/citations/{{ citation.id }}">{{ citation.title }}</a>
+        </div>
+        <p class="source-card-meta">{{ citation.author }} · {{ citation.year }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </details>
+{% endfor %}
+{% else %}
+  <p>Ei kategorioita saatavilla.</p>
+{% endif %}
+
+{% endblock %}

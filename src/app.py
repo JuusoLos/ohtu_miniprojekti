@@ -299,7 +299,7 @@ def render_page():
 def categories():
     from repositories.category_repository import get_categories
     categories = get_categories()
-    return render_template("categories.html", categories=categories)
+    return render_template("categories_page.html", categories=categories)
 
 
 if __name__ == "__main__":
