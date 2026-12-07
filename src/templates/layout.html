@@ -1,5 +1,22 @@
-{% macro article_form(article, endpoint) -%}
-  <form class="citation-form-panel article-form" action={{ endpoint }} method="post">
+{% macro category_input(selected, options, add_url, remove_url, return_url) -%}
+  <form method="post" action="{{ add_url }}" class="category">
+    <button type="submit" class="category-add">Lisää</button>
+    {% for category in selected %}
+      <span class="chip">{{ category }}
+        <button type="submit" formaction="{{ remove_url }}" formnovalidate name="remove" value="{{ category }}" aria-label="Poista {{ category }}">x</button>
+      </span>
+    {% endfor %}
+    <input type="text" name="new" list="{{ uid }}-options" placeholder="Kirjoita tai valitse kategoria"
+          autocomplete="off" required>
+    <datalist id="category-options">
+      {% for option in options if option not in selected %}<option value="{{ option }}">{% endfor %}
+    </datalist>
+    <input type="hidden" name="return_url" value="{{ return_url }}"/>
+  </form>
+{%- endmacro %}
+
+{% macro article_form(article, selected_categories, category_options, endpoint, return_url) -%}
+  <form id="article-citation-form" class="citation-form-panel article-form" action="{{ endpoint }}" method="post">
     <p>
       <label for="article-citation_key">Viiteavain*</label><br>
       <input id="article-citation_key" name="citation_key" required
@@ -29,13 +46,15 @@
     <p>
       <label>* Pakollinen</label>
     </p>
-
-    <button id="article-submit" type="submit">Tallenna artikkeli</button>
   </form>
+  
+  {{ category_input(selected_categories, category_options, url_for("add_category"), url_for("delete_category"), return_url, "article") }}
+  
+  <button id="article-submit" type="submit" form="article-citation-form">Tallenna artikkeli</button>
 {%- endmacro %}
 
-{% macro book_form(book, endpoint) -%}
-  <form class="citation-form-panel book-form" action={{ endpoint }} method="post">
+{% macro book_form(book, selected_categories, category_options, endpoint, return_url) -%}
+  <form id="book-citation-form" class="citation-form-panel book-form" action="{{ endpoint }}" method="post">
     <p>
       <label for="book-citation_key">Viiteavain*</label><br>
       <input id="book-citation_key" name="citation_key" required
@@ -75,13 +94,15 @@
     <p>
       <label>* Pakollinen</label>
     </p>
-
-    <button id="book-submit" type="submit">Tallenna kirja</button>
   </form>
+
+  {{ category_input(selected_categories, category_options, url_for("add_category"), url_for("delete_category"), return_url, "book") }}
+
+  <button id="book-submit" type="submit" form="book-citation-form">Tallenna kirja</button>
 {%- endmacro %}
 
-{% macro conference_article_form(conference_article, endpoint) -%}
-  <form class="citation-form-panel conference-article-form" action={{ endpoint }} method="post">
+{% macro conference_article_form(conference_article, selected_categories, category_options, endpoint, return_url) -%}
+  <form id="conf-citation-form" class="citation-form-panel conference-article-form" action="{{ endpoint }}" method="post">
     <p>
       <label for="conf-citation_key">Viiteavain*</label><br>
       <input id="conf-citation_key" name="citation_key" required
@@ -116,9 +137,11 @@
     <p>
       <label>* Pakollinen</label>
     </p>
-
-    <button id="conf-submit" type="submit">Tallenna konferenssijulkaisu</button>
   </form>
+
+  {{ category_input(selected_categories, category_options, url_for("add_category"), url_for("delete_category"), return_url, "conf") }}
+
+  <button id="conf-submit" type="submit" form="conf-citation-form">Tallenna konferenssijulkaisu</button>
 {% endmacro -%}
 
 <!DOCTYPE html>

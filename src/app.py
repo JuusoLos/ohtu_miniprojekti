@@ -1,7 +1,9 @@
-from flask import redirect, render_template, request, jsonify, send_file
+from urllib.parse import urlparse
+from flask import redirect, render_template, request, jsonify, send_file, session, url_for
 from io import BytesIO
 from db_helper import reset_db
 from config import app, test_env
+from repositories.category_repository import get_categories
 from repositories.citation_repository import get_citation_by_id, get_citations, search_citations, create_book, create_article, create_conference_article, DuplicateCitationKeyError, update_article, update_book, update_conference_article
 from validation import validate_article, validate_book, validate_conference_article
 
@@ -14,6 +16,19 @@ ARTICLE_FIELDS = ("citation_key", "author", "title", "journal", "year", "type")
 BOOK_FIELDS = ("citation_key", "author", "title", "year", "pages", "publisher", "edition", "type")
 CONFERENCE_ARTICLE_FIELDS = ("citation_key", "author", "title", "year", "conference_name", "city", "type")
 
+def category_context():
+    return {
+        "categories": [c.name for c in get_categories()],
+        "selected_categories": session.get("categories", []),
+    }
+
+def redirect_back():
+    target = request.form.get("return_url", "")
+    if target.startswith("/") and not urlparse(target).netloc and "\\" not in target:
+        return redirect(target, code=303)
+    return redirect(url_for("index"), code=303)
+
+
 @app.route("/")
 def index():
     query = request.args.get("q", "").strip()
@@ -23,7 +38,7 @@ def index():
         citations=citations,
         search_query=query,
         citation_type_labels=CITATION_TYPE_LABELS,
-    ) 
+    )
 
 if test_env:
     @app.route("/reset_db")
@@ -38,7 +53,8 @@ def new_article():
         "new_citations.html",
         values={},
         saved=request.args.get("saved") == "1",
-        type=request.args.get("type", "article")
+        type=request.args.get("type", "article"),
+        **category_context(),
     )
 
 def add_citation(fields, validate_citation, create_citation, type):
@@ -51,13 +67,15 @@ def add_citation(fields, validate_citation, create_citation, type):
     try:
         citation = validate_citation(values)
         create_citation(citation)
+        session.pop("categories")
 
     except ValueError as error:
         return render_template(
             "new_citations.html",
             values=values,
             error=str(error),
-            type=type, 
+            type=type,
+            **category_context(),
         ), 400
 
     except DuplicateCitationKeyError:
@@ -66,6 +84,7 @@ def add_citation(fields, validate_citation, create_citation, type):
             values=values,
             error="Viiteavain on jo käytössä.",
             type=type,
+            **category_context(),
         ), 409
 
     return redirect(f"/citations/new?saved=1&type={type}", code=303)
@@ -98,7 +117,13 @@ def citation(id: int):
         return redirect("/")
 
     values = citation.to_dict()
-    return render_template("citation_page.html", citation=citation, values=values)
+    return render_template(
+        "citation_page.html",
+        citation=citation,
+        values=values,
+        category=request.args.get("category") == "1",
+        **category_context(),
+    )
 
 
 def edit_citation(fields, validate_citation, update_citation, id):
@@ -124,6 +149,7 @@ def edit_citation(fields, validate_citation, update_citation, id):
             citation=current_citation,
             values=new_values,
             error=str(error),
+            **category_context(),
         ), 400
 
     except DuplicateCitationKeyError:
@@ -132,6 +158,7 @@ def edit_citation(fields, validate_citation, update_citation, id):
             citation=current_citation,
             values=new_values,
             error="Viiteavain on jo käytössä.",
+            **category_context(),
         ), 409
 
     return redirect(f"/citations/{id}", code=303)
@@ -169,6 +196,26 @@ def download_bibtex():
         as_attachment=True,
         download_name="citations.bib",
     )
+
+@app.route("/add_category", methods=["POST"])
+def add_category():
+    categories = session.get("categories", [])
+    known = {c.lower() for c in categories}
+    for raw in request.form.get("new", "").split(";"):
+        value = raw.strip()[:50]
+        if value and value.lower() not in known:
+            categories.append(value)
+            known.add(value.lower())
+    session["categories"] = categories
+    return redirect_back()
+
+@app.route("/delete_category", methods=["POST"])
+def delete_category():
+    session["categories"] = [
+        c for c in session.get("categories", []) if c != request.form.get("remove")
+    ]
+    return redirect_back()
+
 
 if __name__ == "__main__":
     app.run()
