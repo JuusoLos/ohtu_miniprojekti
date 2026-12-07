@@ -1,9 +1,10 @@
 from urllib.parse import urlparse
 from flask import redirect, render_template, request, jsonify, send_file, session, url_for
 from io import BytesIO
+
 from db_helper import reset_db
 from config import app, test_env
-from repositories.category_repository import get_categories
+from repositories.category_repository import DuplicateCategory, add_event_category, category_exists, create_new_category, get_categories
 from repositories.citation_repository import get_citation_by_id, get_citations, search_citations, create_book, create_article, create_conference_article, DuplicateCitationKeyError, update_article, update_book, update_conference_article
 from validation import validate_article, validate_book, validate_conference_article
 
@@ -22,15 +23,43 @@ def category_context():
         "selected_categories": session.get("categories", []),
     }
 
+def create_new_categories(categories):
+    if not categories:
+        return None
+
+    for category in categories:
+        if category_exists(category):
+            continue
+        try:
+            create_new_category(category)
+        except DuplicateCategory:
+            continue
+
+def add_event_categories(categories, citation_name):
+    if not categories:
+        return None
+
+    for category in categories:
+        try:
+            add_event_category(citation_name, category)
+        except DuplicateCategory:
+            continue
+
+def delete_session_categories():
+    try:
+        del session["categories"]
+    except KeyError:
+        pass
+
 def redirect_back():
     target = request.form.get("return_url", "")
     if target.startswith("/") and not urlparse(target).netloc and "\\" not in target:
         return redirect(target, code=303)
     return redirect(url_for("index"), code=303)
 
-
 @app.route("/")
 def index():
+    delete_session_categories()
     query = request.args.get("q", "").strip()
     citations = search_citations(query) if query else get_citations()
     return render_template(
@@ -48,7 +77,7 @@ if test_env:
 
 
 @app.route("/citations/new", methods=["GET"])
-def new_article():
+def new_citation():
     return render_template(
         "new_citations.html",
         values={},
@@ -67,7 +96,10 @@ def add_citation(fields, validate_citation, create_citation, type):
     try:
         citation = validate_citation(values)
         create_citation(citation)
-        session.pop("categories")
+
+        categories = session.pop("categories")
+        create_new_categories(categories)
+        add_event_categories(categories, values["title"])
 
     except ValueError as error:
         return render_template(
@@ -91,6 +123,7 @@ def add_citation(fields, validate_citation, create_citation, type):
 
 @app.route("/citations/delete", methods=["POST"])
 def delete_citations():
+    delete_session_categories()
     from repositories.citation_repository import delete_citations
 
     citation_ids = request.form.getlist("citation_ids")
@@ -143,6 +176,10 @@ def edit_citation(fields, validate_citation, update_citation, id):
         del new_values["type"]
         update_citation(new_citation)
 
+        categories = session.pop("categories")
+        create_new_categories(categories)
+        add_event_categories(categories, new_values["title"])
+
     except ValueError as error:
         return render_template(
             "citation_page.html",
@@ -177,6 +214,7 @@ def edit_conference_article(id: int):
 
 @app.route("/bibtex", methods=["POST"])
 def bibtex():
+    delete_session_categories()
     from bibtex import generate_bibtex
 
     citation_ids = request.form.getlist("citation_ids")
@@ -186,6 +224,7 @@ def bibtex():
 
 @app.route("/citations.bib", methods=["POST"])
 def download_bibtex():
+    delete_session_categories()
     bibtex = request.form.get("bibtex")
     data = BytesIO(bibtex.encode("utf-8"))
     data.seek(0)

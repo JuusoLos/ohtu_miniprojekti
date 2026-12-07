@@ -54,9 +54,9 @@
       {% if citation.type == "article" %}
         {{ article_form(values, selected_categories, categories, url_for("edit_article", id=citation.id), url_for("citation", id=citation.id, category=1)) }}
       {% elif citation.type == "book" %}
-        {{ book_form(values, selected_categories, categories, url_for("edit_book", id=citation.id), url_for("edit_article", id=citation.id, category=1))}}
+        {{ book_form(values, selected_categories, categories, url_for("edit_book", id=citation.id), url_for("citation", id=citation.id, category=1))}}
       {% elif citation.type == "conference_article" %}
-        {{ conference_article_form(values, selected_categories, categories, url_for("edit_conference_article", id=citation.id), url_for("edit_article", id=citation.id, category=1))}}
+        {{ conference_article_form(values, selected_categories, categories, url_for("edit_conference_article", id=citation.id), url_for("citation", id=citation.id, category=1))}}
       {% endif %}
     </div>
   </div>
