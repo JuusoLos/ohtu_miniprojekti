@@ -1,3 +1,4 @@
+from dataclasses import field
 from urllib.parse import urlparse
 from flask import redirect, render_template, request, jsonify, send_file, session, url_for
 from io import BytesIO
@@ -47,12 +48,6 @@ def delete_session_categories():
     except KeyError:
         pass
 
-def redirect_back():
-    target = request.form.get("return_url", "")
-    if target.startswith("/") and not urlparse(target).netloc and "\\" not in target:
-        return redirect(target, code=303)
-    return redirect(url_for("index"), code=303)
-
 @app.route("/")
 def index():
     delete_session_categories()
@@ -69,6 +64,7 @@ if test_env:
     @app.route("/reset_db")
     def reset_database():
         reset_db()
+        session.clear()
         return jsonify({ 'message': "db reset" })
 
 
@@ -92,9 +88,7 @@ def add_citation(fields, validate_citation, create_citation, type):
     try:
         citation = validate_citation(values)
         create_citation(citation)
-
-
-
+        add_citation_categories(citation["title"])
     except ValueError as error:
         return render_template(
             "new_citations.html",
@@ -237,11 +231,40 @@ def add_category():
             categories.append(value)
             known.add(value.lower())
     session["categories"] = categories
-    return redirect_back()
+
+    return render_page()
 
 @app.route("/delete_category", methods=["POST"])
 def delete_category():
     session["categories"] = [
         c for c in session.get("categories", []) if c != request.form.get("remove")
     ]
-    return redirect_back()
+
+    return render_page()
+
+def render_page():
+    page = request.form.get("page", "")
+    values = {
+        field: request.form.get(field, request.form.get(field, "")).strip()
+        for field in [*ARTICLE_FIELDS, *BOOK_FIELDS, *CONFERENCE_ARTICLE_FIELDS, "id"]
+    }
+
+    match page:
+        case "edit":
+            return render_template(
+                "citation_page.html",
+                citation = get_citation_by_id(values["id"]),
+                values=values,
+                category=True,
+                **category_context(),
+            )
+        case "new":
+            return render_template(
+                "new_citations.html",
+                values=values,
+                saved=False,
+                type=values.get("type", "article"),
+                **category_context(),
+            )
+        case _:
+            return redirect(url_for("index"))
