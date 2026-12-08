@@ -4,7 +4,7 @@ from io import BytesIO
 
 from db_helper import reset_db
 from config import app, test_env
-from repositories.category_repository import DuplicateCategory, add_event_category, category_exists, create_new_category, get_categories
+from repositories.category_repository import DuplicateCategory, add_citation_category, category_exists, create_new_category, get_categories
 from repositories.citation_repository import get_citation_by_id, get_citations, search_citations, create_book, create_article, create_conference_article, DuplicateCitationKeyError, update_article, update_book, update_conference_article
 from validation import validate_article, validate_book, validate_conference_article
 
@@ -23,27 +23,23 @@ def category_context():
         "selected_categories": session.get("categories", []),
     }
 
-def create_new_categories(categories):
-    if not categories:
-        return None
+def add_citation_categories(citation_name):
+    try:
+        categories = session.pop("categories")
 
-    for category in categories:
-        if category_exists(category):
-            continue
-        try:
-            create_new_category(category)
-        except DuplicateCategory:
-            continue
+        if not categories:
+            return None
 
-def add_event_categories(categories, citation_name):
-    if not categories:
-        return None
+        for category in categories:
+            if not category_exists(category):
+                create_new_category(category)
 
-    for category in categories:
-        try:
-            add_event_category(citation_name, category)
-        except DuplicateCategory:
-            continue
+            try:
+                add_citation_category(citation_name, category)
+            except DuplicateCategory:
+                continue
+    except KeyError:
+        pass
 
 def delete_session_categories():
     try:
@@ -97,9 +93,7 @@ def add_citation(fields, validate_citation, create_citation, type):
         citation = validate_citation(values)
         create_citation(citation)
 
-        categories = session.pop("categories")
-        create_new_categories(categories)
-        add_event_categories(categories, values["title"])
+
 
     except ValueError as error:
         return render_template(
@@ -175,10 +169,7 @@ def edit_citation(fields, validate_citation, update_citation, id):
         new_citation = validate_citation(new_values)
         del new_values["type"]
         update_citation(new_citation)
-
-        categories = session.pop("categories")
-        create_new_categories(categories)
-        add_event_categories(categories, new_values["title"])
+        add_citation_categories(new_values["title"])
 
     except ValueError as error:
         return render_template(
@@ -254,7 +245,3 @@ def delete_category():
         c for c in session.get("categories", []) if c != request.form.get("remove")
     ]
     return redirect_back()
-
-
-if __name__ == "__main__":
-    app.run()

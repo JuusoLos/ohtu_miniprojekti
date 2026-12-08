@@ -39,7 +39,7 @@ def category_exists(name: str):
     row = db.session.execute(sql, {"name": name}).fetchone()
     return row and len(row) == 1
 
-def add_event_category(citation_name: str, category_name: str):
+def add_citation_category(citation_name: str, category_name: str):
     sql = text(
     "INSERT INTO citation_categories (citation_id, category_id) "
         "SELECT c.id, cat.id "
