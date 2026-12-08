@@ -119,7 +119,7 @@ def delete_citations():
     session.clear()
     from repositories.citation_repository import delete_citations
 
-    citation_ids = request.form.getlist("citation_ids")
+    citation_ids = list(dict.fromkeys(request.form.getlist("citation_ids")))
     delete_citations([int(citation_id) for citation_id in citation_ids])
     return redirect("/")
 
@@ -215,7 +215,7 @@ def bibtex():
     session.clear()
     from bibtex import generate_bibtex
 
-    citation_ids = request.form.getlist("citation_ids")
+    citation_ids = list(dict.fromkeys(request.form.getlist("citation_ids")))
     citations = [get_citation_by_id(int(citation_id)) for citation_id in citation_ids]
     bibtex = generate_bibtex(citations)
     return render_template("bibtex_page.html", bibtex=bibtex, citation_ids=citation_ids)

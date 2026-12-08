@@ -35,9 +35,11 @@ if (selectionButton && deleteButton && bibtexButton) {
 
 if (selectionForm) {
   selectionForm.addEventListener("submit", (event) => {
-    const selectedCount = selectionForm.querySelectorAll(
-      ".source-card-checkbox:checked"
-    ).length;
+    const selectedIds = Array.from(
+      selectionForm.querySelectorAll(".source-card-checkbox:checked"),
+      (checkbox) => checkbox.value
+    );
+    const selectedCount = new Set(selectedIds).size;
     if (selectedCount === 0) {
       event.preventDefault();
       return;

@@ -1,11 +1,11 @@
-{% macro source_card(citation, selectable=false) -%}
+{% macro source_card(citation, selectable=false, checkbox_id_suffix="") -%}
 <li class="source-card">
   {% if selectable %}
   <input
     type="checkbox"
     name="citation_ids"
     value="{{ citation.id }}"
-    id="citation-{{ citation.id }}"
+    id="citation-{{ citation.id }}{{ checkbox_id_suffix }}"
     class="source-card-checkbox"
   >
   {% endif %}
