@@ -17,6 +17,10 @@ from repositories.citation_repository import DuplicateCitationKeyError
 
 class ConferenceArticleFormTests(unittest.TestCase):
     def setUp(self):
+        patcher = patch("app.get_categories", return_value=[])
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
         self.client = app.test_client()
         self.valid_conference_article = {
             "citation_key": "smith2021deep",

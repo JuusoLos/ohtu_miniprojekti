@@ -191,6 +191,25 @@ input:focus-visible {
   font: inherit;
 }
 
+.category-entry {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  max-width: 520px;
+}
+
+.citation-form-panel .category-entry input {
+  flex: 1;
+  min-width: 0;
+  max-width: none;
+}
+
+.category-add {
+  flex: none;
+  margin-top: 6px;
+}
+
 #article-form:checked ~ .citation-forms .article-form,
 #book-form:checked ~ .citation-forms .book-form,
 #conference-article-form:checked ~ .citation-forms .conference-article-form {

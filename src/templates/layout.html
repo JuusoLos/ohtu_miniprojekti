@@ -8,11 +8,13 @@
         <button type="submit" formaction="{{ remove_url }}" formnovalidate name="remove" value="{{ category }}"  aria-label="Poista {{ category }}" class="remove-category">x</button>
       </span>
     {% endfor %}
-    <input type="text" id="{{ form_id }}-new-category" name="new" list="{{ form_id }}-category-options" placeholder="Kirjoita tai valitse kategoria" autocomplete="on">
-    <datalist id="{{ form_id }}-category-options">
-      {% for option in options if option not in selected %}<option value="{{ option }}">{% endfor %}
-    </datalist>
-    <button type="submit" formaction="{{ add_url }}" formnovalidate class="category-add">Lisää</button>
+    <div class="category-entry">
+      <input type="text" id="{{ form_id }}-new-category" name="new" list="{{ form_id }}-category-options" placeholder="Kirjoita tai valitse kategoria" autocomplete="on">
+      <datalist id="{{ form_id }}-category-options">
+        {% for option in options if option not in selected %}<option value="{{ option }}">{% endfor %}
+      </datalist>
+      <button type="submit" formaction="{{ add_url }}" formnovalidate class="category-add">Lisää</button>
+    </div>
   </div>
   {%- endmacro %}
   
