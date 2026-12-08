@@ -7,7 +7,7 @@ Suite Teardown    Close Browser
 *** Test Cases ***
 Yhden artikkelin arvon muokkaaminen
     Create Article
-    Click    css=a[href="/"]
+    Go To    ${HOME_URL}
     Click    css=a:has-text("Testiartikkeli")
     Click     css=label[for="show-edit-form"]:has-text("Muokkaa")
     Fill Text    css=input[id="article-title"]    Muokattu otsikko
@@ -18,7 +18,7 @@ Yhden artikkelin arvon muokkaaminen
 
 Usean artikkelin arvon muokkaaminen
     Create Article
-    Click    css=a[href="/"]
+    Go To    ${HOME_URL}
     Click    css=a:has-text("Testiartikkeli")
     Click     css=label[for="show-edit-form"]:has-text("Muokkaa")
     Fill Text    css=input[id="article-author"]    Uusi Kirjoittaja
@@ -35,7 +35,7 @@ Usean artikkelin arvon muokkaaminen
 Artikkelin viiteavaimen yksilöllisyys säilyy muokattaessa
     Create Article
     ${citation_key}=    Create Article
-    Click    css=a[href="/"]
+    Go To    ${HOME_URL}
     Click    a:has-text("Testiartikkeli") >> nth=0
     Click     css=label[for="show-edit-form"]:has-text("Muokkaa")
     Fill Text    css=input[id="article-citation_key"]    ${citation_key}
@@ -45,7 +45,7 @@ Artikkelin viiteavaimen yksilöllisyys säilyy muokattaessa
 
 Yhden kirjan arvon muokkaaminen
     Create Book
-    Click    css=a[href="/"]
+    Go To    ${HOME_URL}
     Click    css=a:has-text("Testikirja")
     Click     css=label[for="show-edit-form"]:has-text("Muokkaa")
     Fill Text    css=input[id="book-title"]    Muokattu kirja
@@ -56,7 +56,7 @@ Yhden kirjan arvon muokkaaminen
 
 Usean kirjan arvon muokkaaminen
     Create Book
-    Click    css=a[href="/"]
+    Go To    ${HOME_URL}
     Click    css=a:has-text("Testikirja")
     Click     css=label[for="show-edit-form"]:has-text("Muokkaa")
     Fill Text    css=input[id="book-author"]    Uusi Kirjoittaja
@@ -77,7 +77,7 @@ Usean kirjan arvon muokkaaminen
 Kirjan viiteavaimen yksilöllisyys säilyy muokattaessa
     Create Book
     ${citation_key}=   Create Book
-    Click    css=a[href="/"]
+    Go To    ${HOME_URL}
     Click    a:has-text("Testikirja") >> nth=0
     Click     css=label[for="show-edit-form"]:has-text("Muokkaa")
     Fill Text    css=input[id="book-citation_key"]    ${citation_key}
@@ -87,7 +87,7 @@ Kirjan viiteavaimen yksilöllisyys säilyy muokattaessa
 
 Yhden konferenssi julkaisun arvon muokkaaminen
     Create Conference Article
-    Click    css=a[href="/"]
+    Go To    ${HOME_URL}
     Click    css=a:has-text("Testijulkaisu")
     Click     css=label[for="show-edit-form"]:has-text("Muokkaa")
     Fill Text    css=input[id="conf-title"]    Muokattu konferenssi julkaisu
@@ -98,7 +98,7 @@ Yhden konferenssi julkaisun arvon muokkaaminen
 
 Usean konferenssi julkaisun arvon muokkaaminen
     Create Conference Article
-    Click    css=a[href="/"]
+    Go To    ${HOME_URL}
     Click    css=a:has-text("Testijulkaisu")
     Click     css=label[for="show-edit-form"]:has-text("Muokkaa")
     Fill Text    css=input[id="conf-author"]    Uusi Kirjoittaja
@@ -117,7 +117,7 @@ Usean konferenssi julkaisun arvon muokkaaminen
 Konferenssi julkaisun viiteavaimen yksilöllisyys säilyy muokattaessa
     Create Conference Article
     ${citation_key}=    Create Conference Article
-    Click    css=a[href="/"]
+    Go To    ${HOME_URL}
     Click    css=a:has-text("Testijulkaisu") >> nth=0
     Click     css=label[for="show-edit-form"]:has-text("Muokkaa")
     Fill Text    css=input[id="conf-citation_key"]    ${citation_key}

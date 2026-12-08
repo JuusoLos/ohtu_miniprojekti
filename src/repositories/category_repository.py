@@ -17,12 +17,12 @@ def get_categories():
 def get_categories_by_citation_id(citation_id: int):
     sql = text(
         "SELECT c.id, c.name "
-        "FROM category from c "
+        "FROM category c "
         "JOIN citation_categories cc ON cc.category_id = c.id "
         "WHERE cc.citation_id = :citation_id "
         "ORDER BY c.name"
     )
-    rows = db.session.execute(sql, {"citation_id": citation_id}).fetchall()
+    rows = db.session.execute(sql, {"citation_id": str(citation_id)}).fetchall()
     return [row_to_model(Category, row) for row in rows]
 
 def create_new_category(name: str):
