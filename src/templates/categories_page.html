@@ -7,6 +7,7 @@
 {% endblock %}
 
 {% block body %}
+{% from "source_card.html" import source_card %}
 
 <h1>Kategoriat</h1>
 <div class="homepage-actions">
@@ -19,12 +20,7 @@
     <summary>{{ category.name }}</summary>
     <ul class="source-card-list">
       {% for citation in category.citations %}
-      <li class="source-card">
-        <div class="source-card-title">
-          <a class="source-card-link" href="/citations/{{ citation.id }}">{{ citation.title }}</a>
-        </div>
-        <p class="source-card-meta">{{ citation.author }} · {{ citation.year }}</p>
-      </li>
+      {{ source_card(citation) }}
       {% endfor %}
     </ul>
   </details>

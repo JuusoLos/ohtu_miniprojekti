@@ -1,0 +1,17 @@
+{% macro source_card(citation, selectable=false) -%}
+<li class="source-card">
+  {% if selectable %}
+  <input
+    type="checkbox"
+    name="citation_ids"
+    value="{{ citation.id }}"
+    id="citation-{{ citation.id }}"
+    class="source-card-checkbox"
+  >
+  {% endif %}
+  <div class="source-card-title">
+    <a class="source-card-link" href="/citations/{{ citation.id }}">{{ citation.title }}</a>
+  </div>
+  <p class="source-card-meta">{{ citation.author }} · {{ citation.year }}</p>
+</li>
+{%- endmacro %}
