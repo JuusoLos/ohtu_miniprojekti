@@ -150,8 +150,9 @@ def create_article(article):
     )
 
     try:
-        db.session.execute(sql, article)
+        result = db.session.execute(sql, article)
         db.session.commit()
+        return result.lastrowid
     except IntegrityError as error:
         db.session.rollback()
         raise DuplicateCitationKeyError from error
@@ -164,8 +165,9 @@ def create_book(book):
     )
 
     try:
-        db.session.execute(sql, book)
+        result = db.session.execute(sql, book)
         db.session.commit()
+        return result.lastrowid
     except IntegrityError as error:
         db.session.rollback()
         raise DuplicateCitationKeyError from error        
@@ -178,8 +180,9 @@ def create_conference_article(conference_article):
     )
 
     try:
-        db.session.execute(sql, conference_article)
+        result = db.session.execute(sql, conference_article)
         db.session.commit()
+        return result.lastrowid
     except IntegrityError as error:
         db.session.rollback()
         raise DuplicateCitationKeyError from error

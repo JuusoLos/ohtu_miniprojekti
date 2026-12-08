@@ -31,7 +31,7 @@ def get_selected_categories(citation_id=None):
     return selected
 
 
-def add_citation_categories(citation_name):
+def add_citation_categories(citation_id):
     categories = session.pop("categories", [])
 
     for category in categories:
@@ -42,7 +42,7 @@ def add_citation_categories(citation_name):
                 pass
 
         try:
-            add_citation_category(citation_name, category)
+            add_citation_category(citation_id, category)
         except DuplicateCategory:
             continue
 
@@ -89,7 +89,7 @@ def add_citation(fields, validate_citation, create_citation, type):
 
     try:
         citation = validate_citation(values)
-        create_citation(citation)
+        citation_id = create_citation(citation)
     except ValueError as error:
         return render_template(
             "new_citations.html",
@@ -109,7 +109,7 @@ def add_citation(fields, validate_citation, create_citation, type):
             selected_categories=get_selected_categories(),
         ), 409
 
-    add_citation_categories(citation["title"])
+    add_citation_categories(citation_id)
     session.clear()
     return redirect(f"/citations/new?saved=1&type={type}", code=303)
 
@@ -190,7 +190,7 @@ def edit_citation(fields, validate_citation, update_citation, id):
             selected_categories=get_selected_categories(id),
         ), 409
 
-    add_citation_categories(new_values["title"])
+    add_citation_categories(id)
     session.clear()
     return redirect(f"/citations/{id}", code=303)
 

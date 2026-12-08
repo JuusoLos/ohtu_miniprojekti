@@ -39,16 +39,17 @@ def category_exists(name: str):
     row = db.session.execute(sql, {"name": name}).fetchone()
     return row and len(row) == 1
 
-def add_citation_category(citation_name: str, category_name: str):
+def add_citation_category(citation_id: int, category_name: str):
     sql = text(
-    "INSERT INTO citation_categories (citation_id, category_id) "
-        "SELECT c.id, cat.id "
-        "FROM citations c "
-        "JOIN category cat ON cat.name = :category_name "
-        "WHERE c.title = :citation_name"
+        "INSERT INTO citation_categories (citation_id, category_id) "
+        "SELECT :citation_id, cat.id "
+        "FROM category cat "
+        "WHERE cat.name = :category_name"
     )
     try:
-        db.session.execute(sql, {"citation_name": citation_name, "category_name": category_name})
+        db.session.execute(
+            sql, {"citation_id": citation_id, "category_name": category_name}
+        )
         db.session.commit()
     except IntegrityError as error:
         db.session.rollback()
