@@ -26,7 +26,7 @@
 <form id="citation-selection-form" action="/bibtex" method="post">
 {% endif %}
 {% for category in categories %}
-  <details name="category-accordion">
+  <details>
     <summary>{{ category.name }}</summary>
     <ul class="source-card-list">
       {% for citation in category.citations %}

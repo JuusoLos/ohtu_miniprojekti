@@ -27,7 +27,14 @@ if (selectionButton && deleteButton && bibtexButton) {
   });
 
   citationCheckboxes.forEach((checkbox) => {
-    checkbox.addEventListener("change", updateSelectionButton);
+    checkbox.addEventListener("change", () => {
+      citationCheckboxes.forEach((copy) => {
+        if (copy.value === checkbox.value) {
+          copy.checked = checkbox.checked;
+        }
+      });
+      updateSelectionButton();
+    });
   });
 
   updateSelectionButton();

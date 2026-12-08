@@ -45,11 +45,14 @@ def test_category_accordion_renders_its_citations_as_homepage_cards(client):
         ).scalars().all()
         for citation_id in citation_ids:
             add_citation_category(citation_id, "Testing")
+        create_new_category("Another category")
 
     category_html = client.get("/categories").get_data(as_text=True)
     home_html = client.get("/").get_data(as_text=True)
 
     assert category_html.count('class="source-card"') == 2
+    assert category_html.count("<details>") == 2
+    assert 'name="category-accordion"' not in category_html
     assert 'href="/citations/' in category_html
     assert 'id="citation-selection-form" action="/bibtex"' in category_html
     assert 'name="citation_ids"' in category_html
