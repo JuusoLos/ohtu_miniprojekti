@@ -124,7 +124,7 @@ def test_deleting_with_no_checked_citations_changes_nothing(client):
     assert saved_citation_keys() == {"FIRST", "SECOND"}
 
 
-def test_unlinking_citations_deletes_category_only_when_last_link_is_removed(client):
+def test_unlinking_citations_deletes_category_only_when_last_link_is_removed():
     citation_ids = save_citations("FIRST", "SECOND")
     with app.app_context():
         create_new_category("Testing")
@@ -138,7 +138,7 @@ def test_unlinking_citations_deletes_category_only_when_last_link_is_removed(cli
         assert saved_category_names() == set()
 
 
-def test_deleting_last_citation_deletes_its_empty_category(client):
+def test_deleting_last_citation_deletes_its_empty_category():
     citation_ids = save_citations("FIRST")
     with app.app_context():
         create_new_category("Testing")
