@@ -4,6 +4,7 @@ from sqlalchemy.exc import IntegrityError
 from config import db
 
 from .utils import row_to_model
+from .category_repository import delete_empty_categories
 from entities.article import Article
 from entities.book import Book
 from entities.conference_article import ConferenceArticle
@@ -191,10 +192,18 @@ def delete_citations(citation_ids):
     if not citation_ids:
         return
 
-    sql = text(
+    params = {"citation_ids": citation_ids}
+    delete_links = text(
+        "DELETE FROM citation_categories "
+        "WHERE citation_id IN :citation_ids"
+    ).bindparams(bindparam("citation_ids", expanding=True))
+    db.session.execute(delete_links, params)
+
+    delete_rows = text(
         "DELETE FROM citations "
         "WHERE id IN :citation_ids"
     ).bindparams(bindparam("citation_ids", expanding=True))
 
-    db.session.execute(sql, {"citation_ids": citation_ids})
+    db.session.execute(delete_rows, params)
+    delete_empty_categories()
     db.session.commit()

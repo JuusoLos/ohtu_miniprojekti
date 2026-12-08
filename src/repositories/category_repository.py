@@ -4,7 +4,6 @@ from sqlalchemy.exc import IntegrityError
 from config import db
 
 from entities.category import Category
-from .citation_repository import get_citations
 
 class DuplicateCategory(Exception):
     """Katekoria on jo olemassa."""
@@ -15,6 +14,8 @@ def get_categories():
     categories = [Category(id=row.id, name=row.name) for row in rows]
     if not categories:
         return categories
+
+    from .citation_repository import get_citations
 
     categories_by_id = {category.id: category for category in categories}
     citations_by_id = {citation.id: citation for citation in get_citations()}
@@ -58,6 +59,17 @@ def category_exists(name: str):
     row = db.session.execute(sql, {"name": name}).fetchone()
     return row and len(row) == 1
 
+def delete_empty_categories():
+    db.session.execute(
+        text(
+            "DELETE FROM category "
+            "WHERE NOT EXISTS ("
+            "SELECT 1 FROM citation_categories "
+            "WHERE citation_categories.category_id = category.id"
+            ")"
+        )
+    )
+
 def add_citation_category(citation_id: int, category_name: str):
     sql = text(
         "INSERT INTO citation_categories (citation_id, category_id) "
@@ -83,4 +95,5 @@ def delete_citation_category(citation_id: int, category_name: str):
     db.session.execute(
         sql, {"citation_id": citation_id, "category_name": category_name}
     )
+    delete_empty_categories()
     db.session.commit()
