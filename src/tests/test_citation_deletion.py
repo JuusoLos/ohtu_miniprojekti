@@ -2,7 +2,17 @@ import pytest
 
 from config import app, db
 from db_helper import setup_db
-from repositories.citation_repository import create_article, get_citations
+from repositories.category_repository import (
+    add_citation_category,
+    create_new_category,
+    delete_citation_category,
+    get_categories,
+)
+from repositories.citation_repository import (
+    create_article,
+    delete_citations,
+    get_citations,
+)
 
 
 @pytest.fixture
@@ -39,6 +49,11 @@ def save_citations(*citation_keys):
 def saved_citation_keys():
     with app.app_context():
         return {citation.citation_key for citation in get_citations()}
+
+
+def saved_category_names():
+    with app.app_context():
+        return {category.name for category in get_categories()}
 
 
 def test_delete_and_bibtex_button_is_only_shown_when_citations_are_saved(client):
@@ -107,6 +122,33 @@ def test_deleting_with_no_checked_citations_changes_nothing(client):
 
     assert response.status_code == 302
     assert saved_citation_keys() == {"FIRST", "SECOND"}
+
+
+@pytest.mark.usefixtures("client")
+def test_unlinking_citations_deletes_category_only_when_last_link_is_removed():
+    citation_ids = save_citations("FIRST", "SECOND")
+    with app.app_context():
+        create_new_category("Testing")
+        add_citation_category(citation_ids["FIRST"], "Testing")
+        add_citation_category(citation_ids["SECOND"], "Testing")
+
+        delete_citation_category(citation_ids["FIRST"], "Testing")
+        assert saved_category_names() == {"Testing"}
+
+        delete_citation_category(citation_ids["SECOND"], "Testing")
+        assert saved_category_names() == set()
+
+
+@pytest.mark.usefixtures("client")
+def test_deleting_last_citation_deletes_its_empty_category():
+    citation_ids = save_citations("FIRST")
+    with app.app_context():
+        create_new_category("Testing")
+        add_citation_category(citation_ids["FIRST"], "Testing")
+
+        delete_citations([citation_ids["FIRST"]])
+
+        assert saved_category_names() == set()
 
 
 def test_bibtex_exports_only_checked_citations_without_deleting_them(client):

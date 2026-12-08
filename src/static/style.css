@@ -134,6 +134,10 @@ input:focus-visible {
   color: #fff;
 }
 
+.categories-button {
+  margin-left: auto;
+}
+
 .citation-form-choice {
   position: absolute;
   opacity: 0;
@@ -185,6 +189,25 @@ input:focus-visible {
   background: var(--surface);
   color: var(--text);
   font: inherit;
+}
+
+.category-entry {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  max-width: 520px;
+}
+
+.citation-form-panel .category-entry input {
+  flex: 1;
+  min-width: 0;
+  max-width: none;
+}
+
+.category-add {
+  flex: none;
+  margin-top: 6px;
 }
 
 #article-form:checked ~ .citation-forms .article-form,

@@ -3,7 +3,6 @@ from sqlalchemy.exc import IntegrityError
 
 from config import db
 
-from .utils import row_to_model
 from entities.category import Category
 
 class DuplicateCategory(Exception):
@@ -12,7 +11,28 @@ class DuplicateCategory(Exception):
 def get_categories():
     sql = text("SELECT id, name FROM category ORDER BY name")
     rows = db.session.execute(sql).fetchall()
-    return [row_to_model(Category, row) for row in rows]
+    categories = [Category(id=row.id, name=row.name) for row in rows]
+    if not categories:
+        return categories
+
+    from .citation_repository import get_citations
+
+    categories_by_id = {category.id: category for category in categories}
+    citations_by_id = {citation.id: citation for citation in get_citations()}
+    links = db.session.execute(
+        text(
+            "SELECT category_id, citation_id FROM citation_categories "
+            "ORDER BY category_id, citation_id"
+        )
+    ).fetchall()
+
+    for link in links:
+        category = categories_by_id.get(link.category_id)
+        citation = citations_by_id.get(link.citation_id)
+        if category is not None and citation is not None:
+            category.citations.append(citation)
+
+    return categories
 
 def get_categories_by_citation_id(citation_id: int):
     sql = text(
@@ -23,7 +43,7 @@ def get_categories_by_citation_id(citation_id: int):
         "ORDER BY c.name"
     )
     rows = db.session.execute(sql, {"citation_id": str(citation_id)}).fetchall()
-    return [row_to_model(Category, row) for row in rows]
+    return [Category(id=row.id, name=row.name) for row in rows]
 
 def create_new_category(name: str):
     sql = text("INSERT INTO category (name) VALUES (:name)")
@@ -38,6 +58,17 @@ def category_exists(name: str):
     sql = text("SELECT * FROM category WHERE name = :name")
     row = db.session.execute(sql, {"name": name}).fetchone()
     return row and len(row) == 1
+
+def delete_empty_categories():
+    db.session.execute(
+        text(
+            "DELETE FROM category "
+            "WHERE NOT EXISTS ("
+            "SELECT 1 FROM citation_categories "
+            "WHERE citation_categories.category_id = category.id"
+            ")"
+        )
+    )
 
 def add_citation_category(citation_id: int, category_name: str):
     sql = text(
@@ -64,4 +95,5 @@ def delete_citation_category(citation_id: int, category_name: str):
     db.session.execute(
         sql, {"citation_id": citation_id, "category_name": category_name}
     )
+    delete_empty_categories()
     db.session.commit()

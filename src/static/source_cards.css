@@ -14,6 +14,72 @@
   width: 100%;
 }
 
+.category-accordion {
+  margin-bottom: 14px;
+}
+
+.category-accordion summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-left: 4px solid var(--primary);
+  border-radius: 8px;
+  background: #d7e8ea;
+  color: var(--heading);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.category-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.category-accordion summary::after {
+  content: "";
+  flex: 0 0 9px;
+  height: 9px;
+  margin-right: 4px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.category-accordion[open] summary {
+  background: #cfe3e5;
+}
+
+.category-accordion[open] summary::after {
+  transform: rotate(225deg);
+}
+
+.category-accordion summary:hover {
+  background: #c5dfe2;
+  color: var(--primary-hover);
+}
+
+.category-accordion summary:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 3px solid #d19a39;
+  outline-offset: -3px;
+}
+
+.category-accordion .source-card-list {
+  padding: 8px 0 0 14px;
+}
+
+.category-accordion .source-card {
+  margin-bottom: 8px;
+  padding-block: 12px;
+}
+
+.category-accordion .source-card:last-child {
+  margin-bottom: 0;
+}
+
 .source-card {
   position: relative;
   margin-bottom: 12px;
