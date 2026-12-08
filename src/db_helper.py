@@ -20,6 +20,10 @@ def get_citation_by_id_with_categories(id) -> tuple[Article | Book | ConferenceA
 
 def reset_db():
     """Tyhjentaa artikkelitaulun testeja varten."""
+    db.session.execute(text("DELETE FROM category"))
+    db.session.commit()
+    db.session.execute(text("DELETE FROM citation_categories"))
+    db.session.commit()
     db.session.execute(text("DELETE FROM citations"))
     db.session.commit()
 

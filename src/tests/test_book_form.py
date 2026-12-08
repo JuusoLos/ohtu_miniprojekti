@@ -16,6 +16,10 @@ from repositories.citation_repository import DuplicateCitationKeyError
 
 class BookFormTests(unittest.TestCase):
     def setUp(self):
+        patcher = patch("app.get_categories", return_value=[])
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        
         self.client = app.test_client()
         self.valid_book = {
             "citation_key": "knuth1997art",
