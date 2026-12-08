@@ -54,3 +54,14 @@ def add_citation_category(citation_id: int, category_name: str):
     except IntegrityError as error:
         db.session.rollback()
         raise DuplicateCategory from error
+
+def delete_citation_category(citation_id: int, category_name: str):
+    sql = text(
+        "DELETE FROM citation_categories "
+        "WHERE citation_id = :citation_id "
+        "AND category_id = (SELECT id FROM category WHERE name = :category_name)"
+    )
+    db.session.execute(
+        sql, {"citation_id": citation_id, "category_name": category_name}
+    )
+    db.session.commit()

@@ -3,7 +3,7 @@ from io import BytesIO
 
 from db_helper import reset_db
 from config import app, test_env
-from repositories.category_repository import DuplicateCategory, add_citation_category, category_exists, create_new_category, get_categories, get_categories_by_citation_id
+from repositories.category_repository import DuplicateCategory, add_citation_category, category_exists, create_new_category, delete_citation_category, get_categories, get_categories_by_citation_id
 from repositories.citation_repository import get_citation_by_id, get_citations, search_citations, create_book, create_article, create_conference_article, DuplicateCitationKeyError, update_article, update_book, update_conference_article
 from validation import validate_article, validate_book, validate_conference_article
 
@@ -252,6 +252,11 @@ def add_category():
 
 @app.route("/delete_category", methods=["POST"])
 def delete_category():
+    if request.form.get("page") == "edit":
+        citation_id = request.form.get("id", "")
+        if citation_id.isdigit():
+            delete_citation_category(int(citation_id), request.form.get("remove", ""))
+
     session["categories"] = [
         c for c in session.get("categories", []) if c != request.form.get("remove")
     ]
