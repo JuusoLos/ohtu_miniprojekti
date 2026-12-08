@@ -36,6 +36,8 @@ Fill Article Form
     Fill Text    css=input[id="article-journal"]    Testijulkaisu
     Fill Text    css=input[id="article-year"]    2026
 
+    RETURN    ${citation_key}
+
 Fill Book Form
     [Arguments]    ${citation_key}=${EMPTY}
 
@@ -52,6 +54,8 @@ Fill Book Form
     Fill Text    css=input[id="book-pages"]    1-12
     Fill Text    css=input[id="book-edition"]    1
 
+    RETURN    ${citation_key}
+
 Fill Conference Article Form
     [Arguments]    ${citation_key}=${EMPTY}
 
@@ -67,12 +71,14 @@ Fill Conference Article Form
     Fill Text     css=input[id="conf-city"]   Testikaupunki
     Fill Text     css=input[id="conf-year"]    2026
 
+    RETURN    ${citation_key}
+
 Create Article
     [Arguments]    ${citation_key}=${EMPTY}
 
     Go To    ${HOME_URL}/citations/new
     Click    css=label[for="article-form"]
-    Fill Article Form    ${citation_key}
+    ${citation_key}=    Fill Article Form    ${citation_key}
     Click    css=button[id="article-submit"]
     SLEEP    0.1s
 
@@ -83,7 +89,7 @@ Create Book
 
     Go To    ${HOME_URL}/citations/new
     Click    css=label[for="book-form"]
-    Fill Book Form    ${citation_key}
+    ${citation_key}=    Fill Book Form    ${citation_key}
     Click    css=button[id="book-submit"]
     SLEEP    0.1s
 
@@ -94,7 +100,7 @@ Create Conference Article
 
     Go To    ${HOME_URL}/citations/new
     Click    css=label[for="conference-article-form"]
-    Fill Conference Article Form    ${citation_key}
+    ${citation_key}=    Fill Conference Article Form    ${citation_key}
     Click    css=button[id="conf-submit"]
     SLEEP    0.1s
 
