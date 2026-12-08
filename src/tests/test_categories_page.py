@@ -51,7 +51,7 @@ def test_category_accordion_renders_its_citations_as_homepage_cards(client):
     home_html = client.get("/").get_data(as_text=True)
 
     assert category_html.count('class="source-card"') == 2
-    assert category_html.count("<details>") == 2
+    assert category_html.count('class="category-accordion"') == 2
     assert 'name="category-accordion"' not in category_html
     assert 'href="/citations/' in category_html
     assert 'id="citation-selection-form" action="/bibtex"' in category_html
